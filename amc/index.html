@@ -43,7 +43,7 @@
       Learning
     </a>
     <span class="bar-title">AMC 8 room</span>
-    <span class="bar-user" id="barUser" data-state="out">Checking…</span>
+    <span class="bar-user" id="barUser" data-state="out">Sign-in required</span>
   </header>
 
   <main class="wrap">
@@ -61,7 +61,12 @@
         Papers she has opened, answers she has tried and the exam room record all
         belong to one account — so the AMC room asks for the family sign-in first.
       </p>
-      <div class="gate-actions" id="gateActions"></div>
+      <!-- Rendered signed-out by default so the page still offers a way in when
+           the Firebase module is slow or fails to load; amc-gate.js replaces it. -->
+      <div class="gate-actions" id="gateActions">
+        <a class="btn btn-primary" href="../login.html?next=%2Fpingping%2Famc%2F">Sign in to open the room</a>
+        <a class="btn btn-ghost" href="../index.html">Back to the studio</a>
+      </div>
       <p class="who-line" id="whoLine"></p>
     </section>
   </main>

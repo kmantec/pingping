@@ -76,6 +76,8 @@ function withTimeout(promise, ms) {
 }
 
 async function init() {
+  barUser.textContent = "Checking sign-in…";
+
   if (!isAuthConfigured()) {
     barUser.textContent = "Sign-in unavailable";
     title.textContent = "Sign-in is not configured.";
