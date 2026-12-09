@@ -30,9 +30,22 @@ closed too, the app needs its own `requireAuthorizedUser()` call at boot.
 
 ## Adding a subject later
 
-Edit `data/subjects.js`. Each entry renders as a card; `status: "open"` with an
-`href` makes it clickable, `status: "soon"` shows it as in progress. No other
-file needs to change.
+Edit `data/subjects.js` — that is the whole job. Each entry renders as a card:
+`status: "open"` with an `href` makes it clickable, `status: "soon"` shows it as
+planned. The hub's "N rooms open · M planned" badge counts the same file, so the
+two can never disagree. Nothing else needs editing.
+
+To open a new room:
+
+1. Put its files in a sibling repo, e.g. `pingping-science`.
+2. Add an entry to `data/subjects.js` with `href: "/pingping-science/"`.
+3. Add that path to `returnAllowlist` in `data/auth.js` if the room has its own
+   sign-in page, so `?next=` can point at it.
+
+The studio card for a room with `requiresLogin: true` links to `/pingping/amc/`
+style gate pages. A new room can reuse `js/auth-shared.js` unchanged:
+`requireAuthorizedUser()` for pages that must not render without a session, or
+`currentUser()` for pages that stay usable but personalise themselves.
 
 ## Local preview
 
