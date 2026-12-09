@@ -5,6 +5,7 @@
 import { currentUser, isAuthConfigured } from "./auth-shared.js";
 
 const who = document.getElementById("who");
+const badge = document.getElementById("learningBadge");
 const lock = document.querySelector('[data-lock="portfolio"]');
 
 function paint(user) {
@@ -32,4 +33,16 @@ function escapeHtml(value) {
   }[ch]));
 }
 
+/* The badge counts what the studio actually has open, so it stays true when a
+   subject is added or finished. */
+function countRooms() {
+  var subjects = window.PINGPING_SUBJECTS || [];
+  var open = subjects.filter(function (s) { return s.status === "open"; }).length;
+  var soon = subjects.length - open;
+  if (!badge) return;
+  if (!subjects.length) { badge.textContent = "Maths"; return; }
+  badge.textContent = open + (open === 1 ? " room open" : " rooms open") + (soon ? " · " + soon + " planned" : "");
+}
+
+countRooms();
 currentUser().then(paint).catch(() => paint(null));
