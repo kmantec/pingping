@@ -35,7 +35,7 @@ function card(subject) {
   el.innerHTML =
     '<div class="card-top">' +
       '<span class="card-icon">' + icon(subject.icon) + "</span>" +
-      '<span class="card-state">' + (open ? "Open" : "In progress") + "</span>" +
+      '<span class="card-state">' + (open ? "Open" : "Planned") + "</span>" +
     "</div>" +
     '<p class="card-subject">' + subject.subject + "</p>" +
     "<h2>" + subject.title + "</h2>" +
@@ -44,7 +44,7 @@ function card(subject) {
     (open
       ? '<span class="card-go">' + (subject.requiresLogin ? "Sign in to enter" : "Enter") +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'
-      : '<span class="card-go card-go-soon">Coming later</span>');
+      : '<span class="card-go card-go-soon">Not open yet</span>');
 
   return el;
 }

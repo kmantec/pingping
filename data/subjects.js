@@ -26,7 +26,7 @@ window.PINGPING_SUBJECTS = [
     title: "Reading & writing",
     status: "soon",
     blurb:
-      "Close reading, vocabulary in context and short written responses — the other half of her school week.",
+      "Close reading, vocabulary in context and short written responses — planned as the next room to open.",
     accent: "plum",
     icon: "book"
   },
