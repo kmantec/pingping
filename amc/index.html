@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMC 8 room — Pingping</title>
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#1f3f8f" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@650;750&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/learning.css" />
+  <style>
+    .gate { width: min(560px, 100%); margin: clamp(24px,6vw,64px) auto 0; text-align: center; }
+    .gate-icon {
+      width: 62px; height: 62px; margin: 0 auto 22px; border-radius: 18px;
+      display: grid; place-items: center; background: var(--blue-soft); color: var(--blue-deep);
+    }
+    .gate-icon svg { width: 30px; height: 30px; }
+    .gate h1 { font-size: clamp(1.6rem,4vw,2.1rem); }
+    .gate .lede { margin-left: auto; margin-right: auto; }
+    .gate-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px;
+      border-radius: 11px; font: inherit; font-size: .88rem; font-weight: 650;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--blue-deep); color: #fff; }
+    .btn-primary:hover { background: #16306d; }
+    .btn-ghost { background: #fff; color: var(--slate); border-color: var(--line); }
+    .btn-ghost:hover { border-color: #c6d4f2; color: var(--blue-deep); }
+    .who-line { margin-top: 20px; font-size: .78rem; color: var(--slate); }
+    .who-line strong { color: var(--ink); }
+    .err { color: #b3252f; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="back" href="../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+      Learning
+    </a>
+    <span class="bar-title">AMC 8 room</span>
+    <span class="bar-user" id="barUser" data-state="out">Checking…</span>
+  </header>
+
+  <main class="wrap">
+    <section class="gate" id="gate">
+      <div class="gate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/>
+          <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/>
+          <path d="M12 14.2v2.6"/>
+        </svg>
+      </div>
+      <p class="kicker">Mathematics · sign-in required</p>
+      <h1 id="gateTitle">This room keeps her progress.</h1>
+      <p class="lede" id="gateCopy">
+        Papers she has opened, answers she has tried and the exam room record all
+        belong to one account — so the AMC room asks for the family sign-in first.
+      </p>
+      <div class="gate-actions" id="gateActions"></div>
+      <p class="who-line" id="whoLine"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Private family space · <a href="../index.html">back to the studio</a></p>
+  </footer>
+
+  <script src="../data/auth.js"></script>
+  <script type="module" src="../js/amc-gate.js"></script>
+</body>
+</html>

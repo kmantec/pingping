@@ -1,0 +1,291 @@
+/* Learning studio — same family as the hub, but cooler and plainer, because this
+   is a working page rather than a welcome page. */
+
+:root {
+  --ink: #16223c;
+  --slate: #62708a;
+  --line: #e2e8f1;
+  --bg: #f6f8fc;
+  --card: #ffffff;
+  --blue: #315eda;
+  --blue-deep: #1f3f8f;
+  --blue-soft: #edf2ff;
+  --plum: #8b4b86;
+  --plum-soft: #f7edf6;
+  --teal: #17756b;
+  --teal-soft: #e8f5f2;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(16, 30, 60, .05), 0 10px 28px rgba(16, 30, 60, .07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- top bar ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--slate);
+  text-decoration: none;
+  padding: 7px 11px 7px 7px;
+  border-radius: 9px;
+}
+.back:hover { background: #f2f5fa; color: var(--blue-deep); }
+.back svg { width: 16px; height: 16px; }
+
+.bar-title {
+  font-family: "Manrope", sans-serif;
+  font-weight: 750;
+  font-size: .95rem;
+  letter-spacing: -.01em;
+  color: var(--blue-deep);
+}
+
+.bar-user {
+  margin-left: auto;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  max-width: 46vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-user[data-state="in"] {
+  color: #1b6b4a;
+  background: #ebf7f0;
+  border-color: #cfe9dc;
+}
+
+/* ---------- intro ---------- */
+
+.wrap {
+  width: min(1020px, 92%);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 52px) 0 40px;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  color: var(--blue-deep);
+}
+
+.lede {
+  margin: 14px 0 0;
+  max-width: 38rem;
+  font-size: .95rem;
+  color: var(--slate);
+}
+
+/* ---------- cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  gap: 18px;
+  margin-top: clamp(26px, 4vw, 40px);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+a.card:hover, a.card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #c6d4f2;
+  box-shadow: 0 2px 4px rgba(16, 30, 60, .06), 0 16px 36px rgba(16, 30, 60, .12);
+}
+a.card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.card-soon {
+  background: #fbfcfe;
+  border-style: dashed;
+  box-shadow: none;
+}
+.card-soon h2 { color: #6d7b92; }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-soft);
+  color: var(--blue-deep);
+}
+.card-icon svg { width: 21px; height: 21px; }
+.card-plum .card-icon { background: var(--plum-soft); color: var(--plum); }
+.card-teal .card-icon { background: var(--teal-soft); color: var(--teal); }
+
+.card-state {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #1b6b4a;
+  background: #ebf7f0;
+  border: 1px solid #cfe9dc;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.card-soon .card-state {
+  color: #7b6a2a;
+  background: #fdf6e3;
+  border-color: #efe1bd;
+}
+
+.card-subject {
+  margin: 18px 0 4px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.card h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: -.02em;
+  color: var(--blue-deep);
+}
+
+.card-blurb {
+  margin: 10px 0 0;
+  font-size: .88rem;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.card-facts {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 7px;
+}
+.card-facts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .78rem;
+}
+.card-facts strong { font-weight: 650; }
+.card-facts span { color: var(--slate); text-align: right; }
+
+.card-go {
+  margin-top: auto;
+  padding-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--blue-deep);
+}
+.card-go svg { width: 16px; height: 16px; transition: transform .16s ease; }
+a.card:hover .card-go svg { transform: translateX(4px); }
+.card-go-soon { color: #8b93a3; font-weight: 600; }
+
+/* ---------- note ---------- */
+
+.note {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 26px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.note-icon { color: #7f95c2; flex-shrink: 0; padding-top: 2px; }
+.note-icon svg { width: 20px; height: 20px; }
+.note h2 {
+  margin: 0 0 6px;
+  font-family: "Manrope", sans-serif;
+  font-size: .95rem;
+  letter-spacing: -.01em;
+}
+.note p { margin: 0; font-size: .85rem; color: var(--slate); max-width: 46rem; }
+
+/* ---------- foot ---------- */
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 18px clamp(16px, 4vw, 40px) 26px;
+  font-size: .75rem;
+  color: #8b97a9;
+}
+.foot a { color: var(--blue-deep); }
+
+@media (max-width: 560px) {
+  .bar { gap: 10px; padding: 12px 14px; }
+  .bar-title { display: none; }
+  .card { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  a.card:hover { transform: none; }
+}

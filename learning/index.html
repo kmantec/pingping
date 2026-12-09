@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pingping — Learning studio</title>
+  <meta name="description" content="Pingping's learning studio: maths practice, the AMC 8 exam room, and more subjects as they open." />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#1f3f8f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;700&family=Manrope:wght@500;650;750;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/learning.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="back" href="../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+      Home
+    </a>
+    <span class="bar-title">Learning studio</span>
+    <span class="bar-user" id="barUser" data-state="out">Not signed in</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="kicker">Pingping · learning</p>
+      <h1>Practice, at her own pace.</h1>
+      <p class="lede">
+        Each subject below opens into its own room. The maths room needs a family
+        sign-in because it keeps her progress; anything still being built is marked
+        so it is clear what is coming.
+      </p>
+    </section>
+
+    <div id="subjectGrid" class="grid" aria-live="polite"></div>
+
+    <section class="note">
+      <div class="note-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.5v.01M11.4 12h.6v4h.6"/></svg>
+      </div>
+      <div>
+        <h2>About signing in</h2>
+        <p>
+          One sign-in covers every page here, and it is the same account used for the
+          portfolio. Only the four approved family Google accounts can open a room that
+          keeps records.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Private family space · <a href="../index.html">back to home</a></p>
+  </footer>
+
+  <script src="../data/auth.js"></script>
+  <script src="../data/subjects.js"></script>
+  <script type="module" src="../js/studio.js"></script>
+</body>
+</html>
